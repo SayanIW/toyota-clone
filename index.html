@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toyota of Cape Coral | New & Used Toyota Dealer Cape Coral FL</title>
+  <meta name="description" content="Fred Anderson Toyota of Cape Coral is a Toyota dealership in Cape Coral, FL. Shop new & used Toyota vehicles, schedule service, and get pre-approved for financing." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+/* =====================================================
+   FRED ANDERSON TOYOTA OF CAPE CORAL - STYLESHEET
+   ===================================================== */
+
+/* ---- CSS Variables ---- */
+:root {
+  --red:        #eb0a1e;
+  --dark-red:   #c0091a;
+  --black:      #111111;
+  --dark-gray:  #222222;
+  --mid-gray:   #555555;
+  --light-gray: #f4f4f4;
+  --border:     #dddddd;
+  --white:      #ffffff;
+  --gold:       #f5a623;
+
+  --header-h:   70px;
+  --topbar-h:   40px;
+  --font:       'Inter', sans-serif;
+  --radius:     4px;
+  --shadow:     0 2px 12px rgba(0,0,0,.12);
+  --transition: 0.22s ease;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  color: var(--dark-gray);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+address { font-style: normal; }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =====================================================
+   TOP BAR
+   ===================================================== */
+.top-bar {
+  background: var(--black);
+  color: var(--white);
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.top-bar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+.top-bar-contact {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.top-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px;
+  color: #ccc;
+  transition: color var(--transition);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.top-bar-item:hover { color: var(--white); }
+.top-bar-item i { color: var(--red); font-size: 10px; }
+.top-bar-item .label { color: var(--white); font-weight: 700; font-size: 10px; }
+.top-bar-item .number { color: var(--gold); font-weight: 600; }
+.top-bar-item .hours { color: #aaa; font-size: 10px; }
+.top-bar-item.address-item span { color: #bbb; font-size: 10px; }
+.divider { color: #444; font-size: 16px; user-select: none; }
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+.site-header {
+  background: var(--white);
+  height: var(--header-h);
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 999;
+  box-shadow: 0 2px 8px rgba(0,0,0,.10);
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.header-logo { flex-shrink: 0; }
+.header-logo a { display: flex; align-items: center; }
+.logo-wrap { display: flex; align-items: center; gap: 10px; }
+.toyota-logo { width: 54px; flex-shrink: 0; }
+.toyota-svg { width: 100%; height: auto; }
+.dealer-name { display: flex; flex-direction: column; line-height: 1.1; }
+.dealer-name .fred { font-size: 9px; letter-spacing: 0.15em; font-weight: 700; color: var(--dark-gray); }
+.dealer-name .toyota-text { font-size: 20px; font-weight: 900; color: var(--red); letter-spacing: 0.05em; }
+.dealer-name .location { font-size: 9px; letter-spacing: 0.12em; font-weight: 600; color: var(--mid-gray); }
+
+/* Desktop Nav */
+.main-nav { flex: 1; display: flex; justify-content: center; }
+.nav-list { display: flex; align-items: center; gap: 2px; }
+.nav-item { position: relative; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px;
+  height: var(--header-h);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--dark-gray);
+  transition: color var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+.nav-link i { font-size: 8px; transition: transform var(--transition); }
+.nav-item:hover .nav-link { color: var(--red); background: var(--light-gray); }
+.nav-item:hover .nav-link i { transform: rotate(180deg); }
+
+/* Dropdown */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: var(--white);
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+  border-top: 3px solid var(--red);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--transition), visibility var(--transition), transform var(--transition);
+  z-index: 200;
+}
+.nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-inner { padding: 8px 0; }
+.dropdown-item {
+  display: block;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark-gray);
+  transition: background var(--transition), color var(--transition), padding-left var(--transition);
+  border-left: 3px solid transparent;
+}
+.dropdown-item:hover { background: var(--light-gray); color: var(--red); padding-left: 26px; border-left-color: var(--red); }
+
+/* Header Right */
+.header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.btn-schedule-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--red);
+  color: var(--white);
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: background var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+.btn-schedule-header:hover { background: var(--dark-red); transform: translateY(-1px); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius);
+  transition: background var(--transition);
+}
+.hamburger:hover { background: var(--light-gray); }
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: var(--dark-gray);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* Mobile Nav */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: -340px;
+  width: 320px;
+  height: 100vh;
+  background: var(--white);
+  z-index: 1100;
+  overflow-y: auto;
+  box-shadow: -4px 0 30px rgba(0,0,0,.2);
+  transition: right 0.3s cubic-bezier(.4,0,.2,1);
+  display: flex;
+  flex-direction: column;
+}
+.mobile-nav.open { right: 0; }
+.mobile-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+.mobile-close { background: none; border: none; color: var(--white); font-size: 18px; cursor: pointer; padding: 4px; }
+.mobile-nav-list { flex: 1; }
+.mobile-nav-item { border-bottom: 1px solid var(--border); }
+.mobile-nav-toggle {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 15px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--dark-gray);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition), color var(--transition);
+}
+.mobile-nav-toggle:hover { background: var(--light-gray); color: var(--red); }
+.mobile-nav-toggle i { font-size: 10px; transition: transform 0.3s; }
+.mobile-nav-toggle.active { color: var(--red); }
+.mobile-nav-toggle.active i { transform: rotate(180deg); }
+.mobile-submenu { display: none; background: var(--light-gray); }
+.mobile-submenu.open { display: block; }
+.mobile-submenu li a {
+  display: block;
+  padding: 11px 30px;
+  font-size: 13px;
+  color: var(--mid-gray);
+  transition: color var(--transition), background var(--transition);
+  border-left: 3px solid transparent;
+}
+.mobile-submenu li a:hover { color: var(--red); background: #ece; border-left-color: var(--red); }
+.mobile-nav-contact {
+  padding: 20px;
+  border-top: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mobile-nav-contact a { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--dark-gray); }
+.mobile-nav-contact a i { color: var(--red); }
+.mobile-schedule-btn {
+  background: var(--red) !important;
+  color: var(--white) !important;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  text-align: center;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  justify-content: center !important;
+  transition: background var(--transition);
+}
+.mobile-schedule-btn:hover { background: var(--dark-red) !important; }
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 1099;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.mobile-overlay.open { opacity: 1; visibility: visible; }
+
+/* =====================================================
+   HERO SLIDER
+   ===================================================== */
+.hero-slider { position: relative; width: 100%; height: 600px; overflow: hidden; background: var(--black); }
+.slides-container { position: relative; width: 100%; height: 100%; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; display: flex; align-items: center; }
+.slide.active { opacity: 1; z-index: 2; }
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  transition: transform 6s ease;
+}
+.slide.active .slide-bg { transform: scale(1); }
+.slide-bg-1 {
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,.72) 40%, rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80');
+}
+.slide-bg-2 {
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,.72) 40%, rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=1600&q=80');
+}
+.slide-bg-3 {
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,.72) 40%, rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1600&q=80');
+}
+.slide-bg-4 {
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,.72) 40%, rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1542362567-b07e54358753?w=1600&q=80');
+}
+.slide-content { position: relative; z-index: 3; max-width: 1280px; margin: 0 auto; padding: 0 60px; width: 100%; }
+.slide-text { max-width: 560px; animation: slideIn 0.9s ease forwards; }
+.slide:not(.active) .slide-text { animation: none; opacity: 0; transform: translateX(-30px); }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.slide-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+.slide-title {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.4);
+}
+.slide-subtitle { font-size: 15px; color: rgba(255,255,255,.85); margin-bottom: 28px; line-height: 1.7; }
+.slide-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0,0,0,.45);
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,.3);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slider-btn:hover { background: var(--red); border-color: var(--red); transform: translateY(-50%) scale(1.08); }
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+.slider-dots { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.4); border: none; cursor: pointer; transition: background var(--transition), transform var(--transition); }
+.dot.active { background: var(--red); transform: scale(1.3); }
+.dot:hover { background: rgba(255,255,255,.8); }
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+.btn-primary-red { background: var(--red); color: var(--white); border-color: var(--red); }
+.btn-primary-red:hover { background: var(--dark-red); border-color: var(--dark-red); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(235,10,30,.4); }
+.btn-outline-white { background: transparent; color: var(--white); border-color: rgba(255,255,255,.7); }
+.btn-outline-white:hover { background: rgba(255,255,255,.15); border-color: var(--white); transform: translateY(-2px); }
+.btn-white-red { background: var(--white); color: var(--red); border-color: var(--white); }
+.btn-white-red:hover { background: var(--light-gray); transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn-outline-dark { background: transparent; color: var(--dark-gray); border-color: var(--dark-gray); }
+.btn-outline-dark:hover { background: var(--dark-gray); color: var(--white); transform: translateY(-2px); }
+.btn-white-outline-sm { background: transparent; color: var(--white); border-color: rgba(255,255,255,.8); padding: 9px 18px; font-size: 11px; }
+.btn-white-outline-sm:hover { background: rgba(255,255,255,.15); }
+.btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1.5px solid transparent;
+  text-transform: uppercase;
+}
+.btn-red { background: var(--red); color: var(--white); border-color: var(--red); }
+.btn-red:hover { background: var(--dark-red); border-color: var(--dark-red); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--dark-gray); border-color: var(--border); }
+.btn-ghost:hover { background: var(--light-gray); border-color: #aaa; }
+
+/* =====================================================
+   QUICK ACTIONS
+   ===================================================== */
+.quick-actions { background: var(--black); padding: 0; }
+.quick-actions-grid { display: grid; grid-template-columns: repeat(6, 1fr); }
+.qa-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  border-right: 1px solid rgba(255,255,255,.08);
+  transition: background var(--transition);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.qa-tile::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--red); transition: width 0.3s ease; }
+.qa-tile:hover::before { width: 100%; }
+.qa-tile:hover { background: rgba(255,255,255,.06); }
+.qa-tile:last-child { border-right: none; }
+.qa-tile-red { background: var(--red) !important; }
+.qa-tile-red:hover { background: var(--dark-red) !important; }
+.qa-tile-red::before { background: rgba(255,255,255,.4) !important; }
+.qa-icon { font-size: 20px; color: var(--white); flex-shrink: 0; width: 32px; text-align: center; }
+.qa-tile-red .qa-icon { color: rgba(255,255,255,.9); }
+.qa-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.qa-title { font-size: 11px; font-weight: 800; color: var(--white); letter-spacing: 0.06em; line-height: 1.2; }
+.qa-sub { font-size: 10px; color: rgba(255,255,255,.55); letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qa-tile-red .qa-sub { color: rgba(255,255,255,.8); }
+.qa-arrow { color: rgba(255,255,255,.3); font-size: 11px; flex-shrink: 0; transition: transform var(--transition), color var(--transition); }
+.qa-tile:hover .qa-arrow { transform: translateX(3px); color: var(--white); }
+
+/* =====================================================
+   FAMILY PLAN BANNER
+   ===================================================== */
+.family-plan-banner { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 50px 20px; }
+.fp-banner-inner { max-width: 1280px; margin: 0 auto; text-align: center; }
+.fp-banner-content { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.fp-logo { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 900; color: var(--white); letter-spacing: 0.1em; }
+.fp-logo i { color: var(--red); font-size: 26px; }
+.fp-tagline { color: rgba(255,255,255,.8); font-size: 16px; max-width: 500px; line-height: 1.7; }
+
+/* =====================================================
+   VEHICLES SECTIONS
+   ===================================================== */
+.vehicles-section { padding: 60px 0; background: var(--white); }
+.vehicles-section-gray { background: var(--light-gray); }
+.section-header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 30px; border-bottom: 3px solid var(--red); padding-bottom: 14px; }
+.section-title { font-size: 22px; font-weight: 900; color: var(--dark-gray); letter-spacing: 0.05em; text-transform: uppercase; }
+.section-subtitle { font-size: 13px; color: var(--mid-gray); font-weight: 500; }
+.section-view-all { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: 0.06em; display: flex; align-items: center; gap: 6px; transition: gap var(--transition); }
+.section-view-all:hover { gap: 10px; }
+.vehicles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.vehicle-card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.07); transition: transform var(--transition), box-shadow var(--transition); border: 1px solid var(--border); }
+.vehicle-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,.14); }
+.vehicle-img-wrap { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #f0f0f0; }
+.vehicle-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.vehicle-card:hover .vehicle-img-wrap img { transform: scale(1.04); }
+.vehicle-badge { position: absolute; top: 10px; left: 10px; padding: 3px 9px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; border-radius: 3px; text-transform: uppercase; }
+.new-badge { background: var(--red); color: var(--white); }
+.used-badge { background: var(--dark-gray); color: var(--white); }
+.cpo-badge { background: var(--gold); color: var(--black); }
+.vehicle-info { padding: 16px; }
+.vehicle-year-make { font-size: 11px; color: var(--mid-gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.vehicle-model { font-size: 20px; font-weight: 900; color: var(--dark-gray); margin: 2px 0 4px; }
+.vehicle-trim { font-size: 12px; color: var(--mid-gray); margin-bottom: 12px; }
+.vehicle-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.vehicle-msrp-label { font-size: 10px; font-weight: 700; color: var(--mid-gray); letter-spacing: 0.06em; }
+.vehicle-price { font-size: 20px; font-weight: 900; color: var(--dark-gray); }
+.vehicle-ctas { display: flex; gap: 8px; }
+.section-footer-cta { text-align: center; margin-top: 36px; }
+
+/* =====================================================
+   PROMO BANNERS
+   ===================================================== */
+.promo-banners { padding: 50px 0; background: var(--dark-gray); }
+.promo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.promo-card { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; }
+.promo-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s ease; }
+.promo-card:hover .promo-bg { transform: scale(1.06); }
+.promo-service .promo-bg {
+  background-image:
+    linear-gradient(to top, rgba(0,0,0,.8) 40%, rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800&q=80');
+}
+.promo-trade .promo-bg {
+  background-image:
+    linear-gradient(to top, rgba(0,0,0,.8) 40%, rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800&q=80');
+}
+.promo-finance .promo-bg {
+  background-image:
+    linear-gradient(to top, rgba(0,0,0,.8) 40%, rgba(0,0,0,.2)),
+    url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80');
+}
+.promo-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 24px; z-index: 2; }
+.promo-content h3 { font-size: 18px; font-weight: 900; color: var(--white); letter-spacing: 0.06em; margin-bottom: 8px; }
+.promo-content p { font-size: 13px; color: rgba(255,255,255,.8); margin-bottom: 16px; line-height: 1.5; }
+
+/* =====================================================
+   REVIEWS STRIP
+   ===================================================== */
+.reviews-strip { background: linear-gradient(135deg, var(--red) 0%, #900 100%); padding: 50px 0; color: var(--white); }
+.reviews-inner { display: flex; align-items: center; gap: 60px; }
+.reviews-text { flex: 1; }
+.reviews-text h2 { font-size: 20px; font-weight: 900; letter-spacing: 0.06em; margin-bottom: 12px; }
+.stars-row { display: flex; align-items: center; gap: 4px; margin-bottom: 14px; }
+.stars-row i { color: var(--gold); font-size: 18px; }
+.rating-number { font-size: 22px; font-weight: 900; margin-left: 4px; }
+.rating-count { font-size: 13px; color: rgba(255,255,255,.75); margin-left: 4px; }
+.reviews-text p { font-size: 14px; color: rgba(255,255,255,.85); margin-bottom: 22px; line-height: 1.7; max-width: 480px; }
+.reviews-stats { display: flex; gap: 40px; flex-shrink: 0; }
+.stat-item { text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.stat-number { font-size: 32px; font-weight: 900; color: var(--white); }
+.stat-label { font-size: 11px; color: rgba(255,255,255,.7); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* =====================================================
+   SERVICE SECTION
+   ===================================================== */
+.service-section { padding: 60px 0; background: var(--white); }
+.service-cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.service-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 28px 24px; text-align: center; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,.12); border-color: var(--red); }
+.service-icon { font-size: 36px; color: var(--red); margin-bottom: 14px; }
+.service-card h4 { font-size: 16px; font-weight: 800; color: var(--dark-gray); margin-bottom: 6px; }
+.service-price { font-size: 14px; color: var(--mid-gray); margin-bottom: 8px; }
+.service-price strong { font-size: 20px; color: var(--red); font-weight: 900; }
+.service-desc { font-size: 13px; color: var(--mid-gray); line-height: 1.6; margin-bottom: 18px; }
+
+/* =====================================================
+   DEALERSHIP INFO / MAP
+   ===================================================== */
+.dealership-info { min-height: 460px; }
+.dealership-info-inner { display: grid; grid-template-columns: 1fr 1fr; min-height: 460px; }
+.info-side { background: var(--light-gray); padding: 50px 60px; display: flex; align-items: center; }
+.info-block { max-width: 480px; }
+.info-block h2 { font-size: 22px; font-weight: 900; color: var(--dark-gray); letter-spacing: 0.06em; margin-bottom: 22px; text-transform: uppercase; border-bottom: 3px solid var(--red); padding-bottom: 12px; }
+.dealer-address { display: flex; gap: 12px; margin-bottom: 28px; }
+.dealer-address i { color: var(--red); font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+.dealer-address div { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--mid-gray); }
+.dealer-address strong { font-size: 15px; color: var(--dark-gray); font-weight: 700; }
+.hours-table { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+.hours-section h4 { font-size: 12px; font-weight: 700; color: var(--dark-gray); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.hours-section h4 i { color: var(--red); font-size: 11px; }
+.hours-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--mid-gray); padding: 4px 0; border-bottom: 1px solid var(--border); }
+.info-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.map-side { position: relative; min-height: 400px; }
+.map-side iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.site-footer { background: var(--black); }
+.footer-top { padding: 50px 0 30px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+.footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.toyota-logo-small { width: 44px; flex-shrink: 0; }
+.footer-logo > div { display: flex; flex-direction: column; line-height: 1.1; }
+.footer-dealer-name { font-size: 9px; letter-spacing: 0.15em; font-weight: 700; color: #ccc; }
+.footer-toyota { font-size: 18px; font-weight: 900; color: var(--red); letter-spacing: 0.05em; }
+.footer-location-text { font-size: 9px; letter-spacing: 0.12em; color: #aaa; }
+.footer-col address { font-size: 13px; color: #aaa; line-height: 1.7; margin-bottom: 14px; }
+.footer-col address a { color: #aaa; transition: color var(--transition); }
+.footer-col address a:hover { color: var(--white); }
+.footer-phone-list { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #aaa; }
+.footer-phone-list div span { color: #666; margin-right: 4px; }
+.footer-phone-list a { color: var(--gold); transition: color var(--transition); }
+.footer-phone-list a:hover { color: var(--white); }
+.footer-heading { font-size: 12px; font-weight: 800; color: var(--white); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--red); display: inline-block; }
+.mt-20 { margin-top: 24px; }
+.footer-links { display: flex; flex-direction: column; gap: 7px; }
+.footer-links a { font-size: 13px; color: #aaa; transition: color var(--transition), padding-left var(--transition); border-left: 2px solid transparent; padding-left: 0; display: block; }
+.footer-links a:hover { color: var(--white); padding-left: 8px; border-left-color: var(--red); }
+.footer-bottom { padding: 18px 0; background: #0a0a0a; }
+.footer-bottom-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+.footer-copy { font-size: 12px; color: #666; }
+.footer-copy a { color: #888; transition: color var(--transition); }
+.footer-copy a:hover { color: var(--white); }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a { width: 34px; height: 34px; border-radius: 50%; background: #222; color: #999; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: background var(--transition), color var(--transition), transform var(--transition); }
+.footer-social a:hover { background: var(--red); color: var(--white); transform: translateY(-2px); }
+.footer-credit { font-size: 11px; color: #555; }
+.footer-credit a { color: #666; transition: color var(--transition); }
+.footer-credit a:hover { color: var(--white); }
+
+/* =====================================================
+   HEADER SCROLL EFFECTS
+   ===================================================== */
+.site-header.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 1100px) {
+  .quick-actions-grid { grid-template-columns: repeat(3, 1fr); }
+  .qa-tile:nth-child(3) { border-right: none; }
+  .qa-tile:nth-child(4) { border-top: 1px solid rgba(255,255,255,.08); }
+  .vehicles-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .reviews-stats { gap: 24px; }
+  .main-nav { display: none; }
+  .hamburger { display: flex; }
+  .btn-schedule-header span { display: none; }
+  .btn-schedule-header { padding: 9px 12px; }
+}
+@media (max-width: 900px) {
+  .hero-slider { height: 480px; }
+  .slide-content { padding: 0 40px; }
+  .promo-grid { grid-template-columns: 1fr 1fr; }
+  .dealership-info-inner { grid-template-columns: 1fr; }
+  .info-side { padding: 40px 30px; }
+  .map-side { min-height: 320px; }
+  .map-side iframe { position: static; height: 320px; }
+  .reviews-inner { flex-direction: column; gap: 30px; }
+  .reviews-text h2 { font-size: 17px; }
+  .reviews-stats { width: 100%; justify-content: space-around; }
+}
+@media (max-width: 700px) {
+  :root { --topbar-h: 36px; }
+  .top-bar-item.address-item { display: none; }
+  .top-bar-item .hours { display: none; }
+  .divider { display: none; }
+  .top-bar-item { padding: 0 8px; }
+  .hero-slider { height: 380px; }
+  .slide-content { padding: 0 24px; }
+  .slide-title { font-size: 2rem; }
+  .slide-subtitle { display: none; }
+  .slide-ctas { gap: 10px; }
+  .btn { padding: 10px 18px; font-size: 11px; }
+  .quick-actions-grid { grid-template-columns: repeat(2, 1fr); }
+  .qa-tile:nth-child(3) { border-right: 1px solid rgba(255,255,255,.08); }
+  .qa-tile:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.08); }
+  .vehicles-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .promo-grid { grid-template-columns: 1fr; }
+  .service-cards-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom-inner { flex-direction: column; text-align: center; gap: 12px; }
+  .hours-table { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .vehicles-grid { grid-template-columns: 1fr; }
+  .service-cards-grid { grid-template-columns: 1fr; }
+  .hero-slider { height: 320px; }
+  .slide-title { font-size: 1.7rem; }
+  .quick-actions-grid { grid-template-columns: 1fr; }
+  .qa-tile { border-right: none !important; border-bottom: 1px solid rgba(255,255,255,.08); }
+}
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== TOP INFO BAR ===================== -->
+  <div class="top-bar" id="topBar">
+    <div class="top-bar-inner">
+      <div class="top-bar-contact">
+        <a href="tel:2398422299" class="top-bar-item">
+          <i class="fas fa-phone"></i>
+          <span class="label">SALES</span>
+          <span class="number">239.842.2299</span>
+          <span class="hours">OPEN 9 AM – 7 PM</span>
+        </a>
+        <span class="divider">|</span>
+        <a href="tel:2398422299" class="top-bar-item">
+          <i class="fas fa-wrench"></i>
+          <span class="label">SERVICE</span>
+          <span class="number">239.842.2299</span>
+          <span class="hours">OPEN 7 AM – 7 PM</span>
+        </a>
+        <span class="divider">|</span>
+        <a href="tel:2398422299" class="top-bar-item">
+          <i class="fas fa-cog"></i>
+          <span class="label">PARTS</span>
+          <span class="number">239.842.2299</span>
+          <span class="hours">OPEN 7 AM – 7 PM</span>
+        </a>
+        <span class="divider">|</span>
+        <a href="https://maps.app.goo.gl/qzjYNzerAyUois2h6" target="_blank" class="top-bar-item address-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>2025 NE PINE ISLAND RD, CAPE CORAL, FL 33909</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <div class="header-logo">
+        <a href="/" aria-label="Fred Anderson Toyota of Cape Coral Home">
+          <div class="logo-wrap">
+            <div class="toyota-logo">
+              <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg" class="toyota-svg">
+                <ellipse cx="50" cy="30" rx="45" ry="22" fill="none" stroke="#eb0a1e" stroke-width="5"/>
+                <ellipse cx="50" cy="30" rx="22" ry="22" fill="none" stroke="#eb0a1e" stroke-width="5"/>
+                <ellipse cx="50" cy="30" rx="10" ry="22" fill="none" stroke="#eb0a1e" stroke-width="5"/>
+              </svg>
+            </div>
+            <div class="dealer-name">
+              <span class="fred">FRED ANDERSON</span>
+              <span class="toyota-text">TOYOTA</span>
+              <span class="location">OF CAPE CORAL</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">NEW <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <div class="dropdown-inner">
+                <a href="#" class="dropdown-item">Shop All New Vehicles</a>
+                <a href="#" class="dropdown-item">Toyota Camry</a>
+                <a href="#" class="dropdown-item">Toyota Corolla</a>
+                <a href="#" class="dropdown-item">Toyota RAV4</a>
+                <a href="#" class="dropdown-item">Toyota Highlander</a>
+                <a href="#" class="dropdown-item">Toyota Tacoma</a>
+                <a href="#" class="dropdown-item">Toyota Tundra</a>
+                <a href="#" class="dropdown-item">Toyota 4Runner</a>
+                <a href="#" class="dropdown-item">Toyota Prius</a>
+                <a href="#" class="dropdown-item">Toyota Sienna</a>
+                <a href="#" class="dropdown-item">New Vehicle Specials</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">PRE-OWNED <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <div class="dropdown-inner">
+                <a href="#" class="dropdown-item">Shop All Pre-Owned</a>
+                <a href="#" class="dropdown-item">Certified Pre-Owned Toyota</a>
+                <a href="#" class="dropdown-item">Pre-Owned Specials</a>
+                <a href="#" class="dropdown-item">Value Your Trade</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">SPECIALS <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <div class="dropdown-inner">
+                <a href="#" class="dropdown-item">New Vehicle Specials</a>
+                <a href="#" class="dropdown-item">Pre-Owned Specials</a>
+                <a href="#" class="dropdown-item">Service Specials</a>
+                <a href="#" class="dropdown-item">Parts Specials</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">FINANCE <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <div class="dropdown-inner">
+                <a href="#" class="dropdown-item">Apply for Financing</a>
+                <a href="#" class="dropdown-item">Finance FAQ</a>
+                <a href="#" class="dropdown-item">Payment Calculator</a>
+                <a href="#" class="dropdown-item">Value Your Trade</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">SERVICE <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <div class="dropdown-inner">
+                <a href="#" class="dropdown-item">Schedule Service</a>
+                <a href="#" class="dropdown-item">Service Specials</a>
+                <a href="#" class="dropdown-item">Service Department</a>
+                <a href="#" class="dropdown-item">Parts Department</a>
+                <a href="#" class="dropdown-item">Order Parts Online</a>
+                <a href="#" class="dropdown-item">Tire Center</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">ABOUT <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <div class="dropdown-inner">
+                <a href="#" class="dropdown-item">About Us</a>
+                <a href="#" class="dropdown-item">Hours & Directions</a>
+                <a href="#" class="dropdown-item">Meet Our Team</a>
+                <a href="#" class="dropdown-item">Reviews</a>
+                <a href="#" class="dropdown-item">Contact Us</a>
+                <a href="#" class="dropdown-item">Careers</a>
+                <a href="#" class="dropdown-item">Family Plan</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Right -->
+      <div class="header-right">
+        <a href="#" class="btn-schedule-header">
+          <i class="fas fa-calendar-check"></i>
+          <span>Schedule Service</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <div class="mobile-nav-header">
+        <span>MENU</span>
+        <button class="mobile-close" id="mobileClose" aria-label="Close Menu"><i class="fas fa-times"></i></button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item">
+          <button class="mobile-nav-toggle">NEW <i class="fas fa-chevron-down"></i></button>
+          <ul class="mobile-submenu">
+            <li><a href="#">Shop All New Vehicles</a></li>
+            <li><a href="#">Toyota Camry</a></li>
+            <li><a href="#">Toyota Corolla</a></li>
+            <li><a href="#">Toyota RAV4</a></li>
+            <li><a href="#">Toyota Highlander</a></li>
+            <li><a href="#">Toyota Tacoma</a></li>
+            <li><a href="#">Toyota Tundra</a></li>
+            <li><a href="#">New Vehicle Specials</a></li>
+          </ul>
+        </li>
+        <li class="mobile-nav-item">
+          <button class="mobile-nav-toggle">PRE-OWNED <i class="fas fa-chevron-down"></i></button>
+          <ul class="mobile-submenu">
+            <li><a href="#">Shop All Pre-Owned</a></li>
+            <li><a href="#">Certified Pre-Owned</a></li>
+            <li><a href="#">Pre-Owned Specials</a></li>
+            <li><a href="#">Value Your Trade</a></li>
+          </ul>
+        </li>
+        <li class="mobile-nav-item">
+          <button class="mobile-nav-toggle">SPECIALS <i class="fas fa-chevron-down"></i></button>
+          <ul class="mobile-submenu">
+            <li><a href="#">New Vehicle Specials</a></li>
+            <li><a href="#">Pre-Owned Specials</a></li>
+            <li><a href="#">Service Specials</a></li>
+          </ul>
+        </li>
+        <li class="mobile-nav-item">
+          <button class="mobile-nav-toggle">FINANCE <i class="fas fa-chevron-down"></i></button>
+          <ul class="mobile-submenu">
+            <li><a href="#">Apply for Financing</a></li>
+            <li><a href="#">Payment Calculator</a></li>
+            <li><a href="#">Value Your Trade</a></li>
+          </ul>
+        </li>
+        <li class="mobile-nav-item">
+          <button class="mobile-nav-toggle">SERVICE <i class="fas fa-chevron-down"></i></button>
+          <ul class="mobile-submenu">
+            <li><a href="#">Schedule Service</a></li>
+            <li><a href="#">Service Specials</a></li>
+            <li><a href="#">Parts Department</a></li>
+          </ul>
+        </li>
+        <li class="mobile-nav-item">
+          <button class="mobile-nav-toggle">ABOUT <i class="fas fa-chevron-down"></i></button>
+          <ul class="mobile-submenu">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Hours & Directions</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="mobile-nav-contact">
+        <a href="tel:2398422299"><i class="fas fa-phone"></i> 239.842.2299</a>
+        <a href="#" class="mobile-schedule-btn">Schedule Service</a>
+      </div>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+  </header>
+
+  <!-- ===================== HERO SLIDER ===================== -->
+  <section class="hero-slider" id="heroSlider">
+    <div class="slides-container" id="slidesContainer">
+
+      <!-- Slide 1: Family Plan -->
+      <div class="slide active" id="slide1">
+        <div class="slide-bg slide-bg-1"></div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p class="slide-eyebrow">EXCLUSIVE OFFER</p>
+            <h1 class="slide-title">FAMILY PLAN</h1>
+            <p class="slide-subtitle">Enjoy lifetime value, peace of mind,<br />and exclusive savings with our Family Plan</p>
+            <div class="slide-ctas">
+              <a href="#" class="btn btn-primary-red">LEARN MORE</a>
+              <a href="#" class="btn btn-outline-white">SHOP NEW</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Shop New -->
+      <div class="slide" id="slide2">
+        <div class="slide-bg slide-bg-2"></div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p class="slide-eyebrow">254 NEW VEHICLES AVAILABLE</p>
+            <h1 class="slide-title">SHOP NEW<br />TOYOTA</h1>
+            <p class="slide-subtitle">Find your perfect new Toyota at<br />Fred Anderson Toyota of Cape Coral</p>
+            <div class="slide-ctas">
+              <a href="#" class="btn btn-primary-red">SHOP NEW</a>
+              <a href="#" class="btn btn-outline-white">GET PRE-APPROVED</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Special Offers -->
+      <div class="slide" id="slide3">
+        <div class="slide-bg slide-bg-3"></div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p class="slide-eyebrow">LIMITED TIME</p>
+            <h1 class="slide-title">SPECIAL<br />OFFERS</h1>
+            <p class="slide-subtitle">Take advantage of our latest deals<br />on new Toyota vehicles</p>
+            <div class="slide-ctas">
+              <a href="#" class="btn btn-primary-red">VIEW SPECIALS</a>
+              <a href="#" class="btn btn-outline-white">SCHEDULE SERVICE</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Pre-Owned -->
+      <div class="slide" id="slide4">
+        <div class="slide-bg slide-bg-4"></div>
+        <div class="slide-content">
+          <div class="slide-text">
+            <p class="slide-eyebrow">146 PRE-OWNED IN STOCK</p>
+            <h1 class="slide-title">SHOP<br />PRE-OWNED</h1>
+            <p class="slide-subtitle">Quality certified pre-owned vehicles<br />with warranty coverage</p>
+            <div class="slide-ctas">
+              <a href="#" class="btn btn-primary-red">SHOP PRE-OWNED</a>
+              <a href="#" class="btn btn-outline-white">VALUE YOUR TRADE</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /slides-container -->
+
+    <!-- Slider Controls -->
+    <button class="slider-btn prev-btn" id="prevBtn" aria-label="Previous slide">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="slider-btn next-btn" id="nextBtn" aria-label="Next slide">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <!-- Slider Dots -->
+    <div class="slider-dots" id="sliderDots">
+      <button class="dot active" data-slide="0" aria-label="Go to slide 1"></button>
+      <button class="dot" data-slide="1" aria-label="Go to slide 2"></button>
+      <button class="dot" data-slide="2" aria-label="Go to slide 3"></button>
+      <button class="dot" data-slide="3" aria-label="Go to slide 4"></button>
+    </div>
+  </section>
+
+  <!-- ===================== QUICK ACTION TILES ===================== -->
+  <section class="quick-actions">
+    <div class="container">
+      <div class="quick-actions-grid">
+        <a href="#" class="qa-tile">
+          <div class="qa-icon"><i class="fas fa-car"></i></div>
+          <div class="qa-text">
+            <span class="qa-title">SHOP NEW</span>
+            <span class="qa-sub">254 AVAILABLE</span>
+          </div>
+          <i class="fas fa-arrow-right qa-arrow"></i>
+        </a>
+        <a href="#" class="qa-tile">
+          <div class="qa-icon"><i class="fas fa-car-side"></i></div>
+          <div class="qa-text">
+            <span class="qa-title">SHOP PRE-OWNED</span>
+            <span class="qa-sub">146 IN STOCK</span>
+          </div>
+          <i class="fas fa-arrow-right qa-arrow"></i>
+        </a>
+        <a href="#" class="qa-tile">
+          <div class="qa-icon"><i class="fas fa-calendar-alt"></i></div>
+          <div class="qa-text">
+            <span class="qa-title">SCHEDULE SERVICE</span>
+            <span class="qa-sub">ONLINE IN MINUTES</span>
+          </div>
+          <i class="fas fa-arrow-right qa-arrow"></i>
+        </a>
+        <a href="#" class="qa-tile">
+          <div class="qa-icon"><i class="fas fa-exchange-alt"></i></div>
+          <div class="qa-text">
+            <span class="qa-title">SELL OR TRADE</span>
+            <span class="qa-sub">GET A FAIR OFFER</span>
+          </div>
+          <i class="fas fa-arrow-right qa-arrow"></i>
+        </a>
+        <a href="#" class="qa-tile">
+          <div class="qa-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+          <div class="qa-text">
+            <span class="qa-title">GET PRE-APPROVED</span>
+            <span class="qa-sub">APPLY ONLINE</span>
+          </div>
+          <i class="fas fa-arrow-right qa-arrow"></i>
+        </a>
+        <a href="#" class="qa-tile qa-tile-red">
+          <div class="qa-icon"><i class="fas fa-tag"></i></div>
+          <div class="qa-text">
+            <span class="qa-title">SPECIAL OFFERS</span>
+            <span class="qa-sub">ON NEW VEHICLES</span>
+          </div>
+          <i class="fas fa-arrow-right qa-arrow"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAMILY PLAN BANNER ===================== -->
+  <section class="family-plan-banner">
+    <div class="fp-banner-inner">
+      <div class="fp-banner-content">
+        <div class="fp-logo">
+          <i class="fas fa-heart"></i>
+          <span>FAMILY PLAN</span>
+        </div>
+        <p class="fp-tagline">Enjoy lifetime value, peace of mind, and exclusive savings with our Family Plan</p>
+        <a href="#" class="btn btn-white-red">LEARN MORE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURED NEW VEHICLES ===================== -->
+  <section class="vehicles-section" id="newVehicles">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">SHOP NEW TOYOTA</h2>
+        <p class="section-subtitle">254 New Vehicles Available</p>
+        <a href="#" class="section-view-all">VIEW ALL NEW VEHICLES <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="vehicles-grid" id="newVehiclesGrid">
+
+        <div class="vehicle-card">
+          <div class="vehicle-img-wrap">
+            <img src="https://cdn.dealeralchemist.com/catalog/vehicles/2025/Toyota/Camry/2T3H1RFV2SW123456/main.jpg"
+              onerror="this.src='https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80'"
+              alt="2025 Toyota Camry" loading="lazy" />
+            <div class="vehicle-badge new-badge">NEW</div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-year-make">2025 Toyota</span>
+            <h3 class="vehicle-model">Camry</h3>
+            <p class="vehicle-trim">LE • FWD • 2.5L 4-Cylinder</p>
+            <div class="vehicle-price-row">
+              <span class="vehicle-msrp-label">MSRP</span>
+              <span class="vehicle-price">$28,855</span>
+            </div>
+            <div class="vehicle-ctas">
+              <a href="#" class="btn-small btn-red">VIEW DETAILS</a>
+              <a href="#" class="btn-small btn-ghost">BUILD & PRICE</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-img-wrap">
+            <img src="https://images.unsplash.com/photo-1633584440893-3b7c34ad2ca3?w=600&q=80"
+              alt="2025 Toyota RAV4" loading="lazy" />
+            <div class="vehicle-badge new-badge">NEW</div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-year-make">2025 Toyota</span>
+            <h3 class="vehicle-model">RAV4</h3>
+            <p class="vehicle-trim">XLE • AWD • 2.5L 4-Cylinder</p>
+            <div class="vehicle-price-row">
+              <span class="vehicle-msrp-label">MSRP</span>
+              <span class="vehicle-price">$30,925</span>
+            </div>
+            <div class="vehicle-ctas">
+              <a href="#" class="btn-small btn-red">VIEW DETAILS</a>
+              <a href="#" class="btn-small btn-ghost">BUILD & PRICE</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-img-wrap">
+            <img src="https://images.unsplash.com/photo-1589750602846-60028879da66?w=600&q=80"
+              alt="2025 Toyota Tacoma" loading="lazy" />
+            <div class="vehicle-badge new-badge">NEW</div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-year-make">2025 Toyota</span>
+            <h3 class="vehicle-model">Tacoma</h3>
+            <p class="vehicle-trim">SR5 • 4x4 • 2.4L Turbo 4-Cyl</p>
+            <div class="vehicle-price-row">
+              <span class="vehicle-msrp-label">MSRP</span>
+              <span class="vehicle-price">$39,100</span>
+            </div>
+            <div class="vehicle-ctas">
+              <a href="#" class="btn-small btn-red">VIEW DETAILS</a>
+              <a href="#" class="btn-small btn-ghost">BUILD & PRICE</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-img-wrap">
+            <img src="https://images.unsplash.com/photo-1625231338492-23d9ebad7f35?w=600&q=80"
+              alt="2025 Toyota Highlander" loading="lazy" />
+            <div class="vehicle-badge new-badge">NEW</div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-year-make">2025 Toyota</span>
+            <h3 class="vehicle-model">Highlander</h3>
+            <p class="vehicle-trim">XLE • AWD • 2.4L Turbo</p>
+            <div class="vehicle-price-row">
+              <span class="vehicle-msrp-label">MSRP</span>
+              <span class="vehicle-price">$41,120</span>
+            </div>
+            <div class="vehicle-ctas">
+              <a href="#" class="btn-small btn-red">VIEW DETAILS</a>
+              <a href="#" class="btn-small btn-ghost">BUILD & PRICE</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="section-footer-cta">
+        <a href="#" class="btn btn-outline-dark">VIEW ALL 254 NEW TOYOTA VEHICLES</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROMO BANNERS GRID ===================== -->
+  <section class="promo-banners">
+    <div class="container">
+      <div class="promo-grid">
+
+        <div class="promo-card promo-service">
+          <div class="promo-bg"></div>
+          <div class="promo-content">
+            <h3>SCHEDULE SERVICE</h3>
+            <p>Toyota-certified technicians, OEM parts, and quick turnaround times</p>
+            <a href="#" class="btn btn-white-outline-sm">SCHEDULE NOW</a>
+          </div>
+        </div>
+
+        <div class="promo-card promo-trade">
+          <div class="promo-bg"></div>
+          <div class="promo-content">
+            <h3>VALUE YOUR TRADE</h3>
+            <p>Get a fair offer for your current vehicle in minutes</p>
+            <a href="#" class="btn btn-white-outline-sm">GET OFFER</a>
+          </div>
+        </div>
+
+        <div class="promo-card promo-finance">
+          <div class="promo-bg"></div>
+          <div class="promo-content">
+            <h3>GET PRE-APPROVED</h3>
+            <p>Quick and easy online financing application with competitive rates</p>
+            <a href="#" class="btn btn-white-outline-sm">APPLY NOW</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== USED VEHICLES ===================== -->
+  <section class="vehicles-section vehicles-section-gray" id="usedVehicles">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">SHOP PRE-OWNED</h2>
+        <p class="section-subtitle">146 Pre-Owned Vehicles In Stock</p>
+        <a href="#" class="section-view-all">VIEW ALL PRE-OWNED <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="vehicles-grid">
+
+        <div class="vehicle-card">
+          <div class="vehicle-img-wrap">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80"
+              alt="2022 Toyota Camry" loading="lazy" />
+            <div class="vehicle-badge used-badge">PRE-OWNED</div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-year-make">2022 Toyota</span>
+            <h3 class="vehicle-model">Camry</h3>
+            <p class="vehicle-trim">SE • FWD • 33,210 mi</p>
+            <div class="vehicle-price-row">
+              <span class="vehicle-msrp-label">PRICE</span>
+              <span class="vehicle-price">$24,900</span>
+            </div>
+            <div class="vehicle-ctas">
+              <a href="#" class="btn-small btn-red">VIEW DETAILS</a>
+              <a href="#" class="btn-small btn-ghost">GET E-PRICE</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-img-wrap">
+            <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=80"
+              alt="2021 Toyota RAV4" loading="lazy" />
+            <div class="vehicle-badge used-badge">PRE-OWNED</div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-year-make">2021 Toyota</span>
+            <h3 class="vehicle-model">RAV4</h3>
+            <p class="vehicle-trim">XLE Premium • AWD • 41,500 mi</p>
+            <div class="vehicle-price-row">
+              <span class="vehicle-msrp-label">PRICE</span>
+              <span class="vehicle-price">$27,500</span>
+            </div>
+            <div class="vehicle-ctas">
+              <a href="#" class="btn-small btn-red">VIEW DETAILS</a>
+              <a href="#" class="btn-small btn-ghost">GET E-PRICE</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-img-wrap">
+            <img src="https://images.unsplash.com/photo-1574023278238-9661b9e26fc2?w=600&q=80"
+              alt="2020 Toyota Tacoma" loading="lazy" />
+            <div class="vehicle-badge cpo-badge">CERTIFIED</div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-year-make">2020 Toyota</span>
+            <h3 class="vehicle-model">Tacoma</h3>
+            <p class="vehicle-trim">TRD Off-Road • 4x4 • 28,900 mi</p>
+            <div class="vehicle-price-row">
+              <span class="vehicle-msrp-label">PRICE</span>
+              <span class="vehicle-price">$36,888</span>
+            </div>
+            <div class="vehicle-ctas">
+              <a href="#" class="btn-small btn-red">VIEW DETAILS</a>
+              <a href="#" class="btn-small btn-ghost">GET E-PRICE</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-img-wrap">
+            <img src="https://images.unsplash.com/photo-1616788494672-ec7ca25fdda9?w=600&q=80"
+              alt="2023 Toyota Highlander" loading="lazy" />
+            <div class="vehicle-badge cpo-badge">CERTIFIED</div>
+          </div>
+          <div class="vehicle-info">
+            <span class="vehicle-year-make">2023 Toyota</span>
+            <h3 class="vehicle-model">Highlander</h3>
+            <p class="vehicle-trim">Limited • AWD • 18,700 mi</p>
+            <div class="vehicle-price-row">
+              <span class="vehicle-msrp-label">PRICE</span>
+              <span class="vehicle-price">$42,499</span>
+            </div>
+            <div class="vehicle-ctas">
+              <a href="#" class="btn-small btn-red">VIEW DETAILS</a>
+              <a href="#" class="btn-small btn-ghost">GET E-PRICE</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="section-footer-cta">
+        <a href="#" class="btn btn-outline-dark">VIEW ALL 146 PRE-OWNED VEHICLES</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEWS / ABOUT STRIP ===================== -->
+  <section class="reviews-strip">
+    <div class="container">
+      <div class="reviews-inner">
+        <div class="reviews-text">
+          <h2>FRED ANDERSON TOYOTA OF CAPE CORAL</h2>
+          <div class="stars-row">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span class="rating-number">4.8</span>
+            <span class="rating-count">(2,400+ reviews)</span>
+          </div>
+          <p>Your trusted Toyota dealer in Cape Coral, FL. We're committed to providing an exceptional car-buying experience for every customer.</p>
+          <a href="#" class="btn btn-primary-red">READ OUR REVIEWS</a>
+        </div>
+        <div class="reviews-stats">
+          <div class="stat-item">
+            <span class="stat-number">254</span>
+            <span class="stat-label">New Vehicles</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">146</span>
+            <span class="stat-label">Pre-Owned</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">4.8★</span>
+            <span class="stat-label">Rating</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">2K+</span>
+            <span class="stat-label">Reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICE SPECIALS ===================== -->
+  <section class="service-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">SERVICE & PARTS</h2>
+        <p class="section-subtitle">Toyota-Certified Technicians & OEM Parts</p>
+        <a href="#" class="section-view-all">VIEW SERVICE SPECIALS <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-cards-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-oil-can"></i></div>
+          <h4>Oil Change</h4>
+          <p class="service-price">From <strong>$49.99</strong></p>
+          <p class="service-desc">Synthetic or conventional oil change with multi-point inspection</p>
+          <a href="#" class="btn-small btn-red">SCHEDULE NOW</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-car-battery"></i></div>
+          <h4>Battery Check</h4>
+          <p class="service-price"><strong>FREE</strong></p>
+          <p class="service-desc">Complimentary battery test and inspection with any service visit</p>
+          <a href="#" class="btn-small btn-red">SCHEDULE NOW</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-tire"></i></div>
+          <h4>Tire Rotation</h4>
+          <p class="service-price">From <strong>$19.99</strong></p>
+          <p class="service-desc">Extend tire life and improve handling with regular tire rotation</p>
+          <a href="#" class="btn-small btn-red">SCHEDULE NOW</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>Brake Service</h4>
+          <p class="service-price">From <strong>$149.99</strong></p>
+          <p class="service-desc">Toyota OEM brake pads and rotors installed by certified techs</p>
+          <a href="#" class="btn-small btn-red">SCHEDULE NOW</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAP / HOURS / DIRECTIONS ===================== -->
+  <section class="dealership-info">
+    <div class="dealership-info-inner">
+      <div class="info-side">
+        <div class="info-block">
+          <h2>VISIT US TODAY</h2>
+          <div class="dealer-address">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong>Fred Anderson Toyota of Cape Coral</strong>
+              <span>2025 NE Pine Island Rd</span>
+              <span>Cape Coral, FL 33909</span>
+            </div>
+          </div>
+          <div class="hours-table">
+            <div class="hours-section">
+              <h4><i class="fas fa-car"></i> Sales Hours</h4>
+              <div class="hours-row"><span>Monday – Friday</span><span>9:00 AM – 7:00 PM</span></div>
+              <div class="hours-row"><span>Saturday</span><span>9:00 AM – 6:00 PM</span></div>
+              <div class="hours-row"><span>Sunday</span><span>11:00 AM – 5:00 PM</span></div>
+            </div>
+            <div class="hours-section">
+              <h4><i class="fas fa-wrench"></i> Service & Parts Hours</h4>
+              <div class="hours-row"><span>Monday – Friday</span><span>7:00 AM – 7:00 PM</span></div>
+              <div class="hours-row"><span>Saturday</span><span>7:00 AM – 5:00 PM</span></div>
+              <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+            </div>
+          </div>
+          <div class="info-ctas">
+            <a href="https://maps.app.goo.gl/qzjYNzerAyUois2h6" target="_blank" class="btn btn-primary-red">
+              <i class="fas fa-directions"></i> GET DIRECTIONS
+            </a>
+            <a href="tel:2398422299" class="btn btn-outline-dark">
+              <i class="fas fa-phone"></i> 239.842.2299
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="map-side">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3577.0869374745617!2d-81.9614!3d26.6487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88db3e6a74c17b53%3A0x4f3d7b49a2c4b1e0!2sFred%20Anderson%20Toyota%20of%20Cape%20Coral!5e0!3m2!1sen!2sus!4v1712345678901"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Fred Anderson Toyota of Cape Coral Location">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Column 1: About -->
+          <div class="footer-col footer-about">
+            <div class="footer-logo">
+              <div class="toyota-logo-small">
+                <svg viewBox="0 0 80 48" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="40" cy="24" rx="36" ry="18" fill="none" stroke="#eb0a1e" stroke-width="4"/>
+                  <ellipse cx="40" cy="24" rx="18" ry="18" fill="none" stroke="#eb0a1e" stroke-width="4"/>
+                  <ellipse cx="40" cy="24" rx="8" ry="18" fill="none" stroke="#eb0a1e" stroke-width="4"/>
+                </svg>
+              </div>
+              <div>
+                <span class="footer-dealer-name">FRED ANDERSON</span>
+                <span class="footer-toyota">TOYOTA</span>
+                <span class="footer-location-text">OF CAPE CORAL</span>
+              </div>
+            </div>
+            <address>
+              <a href="https://maps.app.goo.gl/qzjYNzerAyUois2h6" target="_blank">
+                2025 NE Pine Island Rd<br />Cape Coral, FL 33909
+              </a>
+            </address>
+            <div class="footer-phone-list">
+              <div><span>Sales:</span> <a href="tel:2398422299">239.842.2299</a></div>
+              <div><span>Service:</span> <a href="tel:2398422299">239.842.2299</a></div>
+              <div><span>Parts:</span> <a href="tel:2398422299">239.842.2299</a></div>
+            </div>
+          </div>
+
+          <!-- Column 2: New Vehicles -->
+          <div class="footer-col">
+            <h4 class="footer-heading">NEW VEHICLES</h4>
+            <ul class="footer-links">
+              <li><a href="#">Shop All New Toyota</a></li>
+              <li><a href="#">Toyota Camry</a></li>
+              <li><a href="#">Toyota Corolla</a></li>
+              <li><a href="#">Toyota RAV4</a></li>
+              <li><a href="#">Toyota Highlander</a></li>
+              <li><a href="#">Toyota Tacoma</a></li>
+              <li><a href="#">Toyota Tundra</a></li>
+              <li><a href="#">Toyota 4Runner</a></li>
+              <li><a href="#">Toyota Prius</a></li>
+              <li><a href="#">New Vehicle Specials</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Pre-Owned -->
+          <div class="footer-col">
+            <h4 class="footer-heading">PRE-OWNED</h4>
+            <ul class="footer-links">
+              <li><a href="#">Shop All Pre-Owned</a></li>
+              <li><a href="#">Certified Pre-Owned Toyota</a></li>
+              <li><a href="#">Pre-Owned Specials</a></li>
+              <li><a href="#">Value Your Trade</a></li>
+            </ul>
+            <h4 class="footer-heading mt-20">FINANCE</h4>
+            <ul class="footer-links">
+              <li><a href="#">Finance Application</a></li>
+              <li><a href="#">Payment Calculator</a></li>
+              <li><a href="#">Finance FAQ</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Service -->
+          <div class="footer-col">
+            <h4 class="footer-heading">SERVICE & PARTS</h4>
+            <ul class="footer-links">
+              <li><a href="#">Schedule Service</a></li>
+              <li><a href="#">Service Specials</a></li>
+              <li><a href="#">Service Department</a></li>
+              <li><a href="#">Parts Department</a></li>
+              <li><a href="#">Order Parts Online</a></li>
+              <li><a href="#">Tire Center</a></li>
+            </ul>
+            <h4 class="footer-heading mt-20">ABOUT US</h4>
+            <ul class="footer-links">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Hours & Directions</a></li>
+              <li><a href="#">Meet Our Team</a></li>
+              <li><a href="#">Reviews</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Family Plan</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="footer-copy">© 2026 Fred Anderson Toyota of Cape Coral |
+          <a href="#">Privacy Policy</a>
+        </p>
+        <div class="footer-social">
+          <a href="http://facebook.com/fredandersontoyotaofcapecoral/" target="_blank" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="http://x.com/ToyotaCapeCoral" target="_blank" aria-label="X (Twitter)">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+          <a href="http://instagram.com/fredandersontoyotaofcapecoral/" target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://maps.app.goo.gl/qzjYNzerAyUois2h6" target="_blank" aria-label="Google Maps">
+            <i class="fab fa-google"></i>
+          </a>
+        </div>
+        <p class="footer-credit">Advanced Automotive Websites By <a href="https://dealeralchemist.com/" target="_blank">Dealer Alchemist</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+/* =====================================================
+   FRED ANDERSON TOYOTA OF CAPE CORAL – SCRIPT
+   ===================================================== */
+(function () {
+  'use strict';
+
+  /* HERO SLIDER */
+  const slides      = document.querySelectorAll('.slide');
+  const dots        = document.querySelectorAll('.dot');
+  const prevBtn     = document.getElementById('prevBtn');
+  const nextBtn     = document.getElementById('nextBtn');
+  let current       = 0;
+  let autoplayTimer = null;
+  const INTERVAL    = 5500;
+
+  function goToSlide(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  function nextSlide() { goToSlide(current + 1); }
+  function prevSlide() { goToSlide(current - 1); }
+  function startAutoplay() { stopAutoplay(); autoplayTimer = setInterval(nextSlide, INTERVAL); }
+  function stopAutoplay() { if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; } }
+
+  if (slides.length > 0) {
+    nextBtn && nextBtn.addEventListener('click', function () { nextSlide(); stopAutoplay(); startAutoplay(); });
+    prevBtn && prevBtn.addEventListener('click', function () { prevSlide(); stopAutoplay(); startAutoplay(); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { goToSlide(i); stopAutoplay(); startAutoplay(); });
+    });
+    const slider = document.getElementById('heroSlider');
+    let touchStartX = 0, touchEndX = 0;
+    slider && slider.addEventListener('touchstart', function (e) { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    slider && slider.addEventListener('touchend', function (e) {
+      touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); stopAutoplay(); startAutoplay(); }
+    }, { passive: true });
+    slider && slider.addEventListener('mouseenter', stopAutoplay);
+    slider && slider.addEventListener('mouseleave', startAutoplay);
+    startAutoplay();
+  }
+
+  /* MOBILE NAVIGATION */
+  const hamburger     = document.getElementById('hamburger');
+  const mobileNav     = document.getElementById('mobileNav');
+  const mobileOverlay = document.getElementById('mobileOverlay');
+  const mobileClose   = document.getElementById('mobileClose');
+  const toggleBtns    = document.querySelectorAll('.mobile-nav-toggle');
+
+  function openMobileNav() {
+    hamburger && hamburger.classList.add('open');
+    hamburger && hamburger.setAttribute('aria-expanded', 'true');
+    mobileNav && mobileNav.classList.add('open');
+    mobileNav && mobileNav.setAttribute('aria-hidden', 'false');
+    mobileOverlay && mobileOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileNav() {
+    hamburger && hamburger.classList.remove('open');
+    hamburger && hamburger.setAttribute('aria-expanded', 'false');
+    mobileNav && mobileNav.classList.remove('open');
+    mobileNav && mobileNav.setAttribute('aria-hidden', 'true');
+    mobileOverlay && mobileOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  hamburger     && hamburger.addEventListener('click', openMobileNav);
+  mobileClose   && mobileClose.addEventListener('click', closeMobileNav);
+  mobileOverlay && mobileOverlay.addEventListener('click', closeMobileNav);
+  toggleBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const isActive = btn.classList.contains('active');
+      toggleBtns.forEach(function (b) { b.classList.remove('active'); const s = b.nextElementSibling; if (s) s.classList.remove('open'); });
+      if (!isActive) { btn.classList.add('active'); const s = btn.nextElementSibling; if (s) s.classList.add('open'); }
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMobileNav(); });
+
+  /* STICKY HEADER + TOP-BAR SCROLL HIDE */
+  const siteHeader = document.getElementById('siteHeader');
+  const topBar     = document.getElementById('topBar');
+  let lastScrollY  = 0, ticking = false;
+
+  function onScroll() {
+    const scrollY = window.scrollY || window.pageYOffset;
+    if (siteHeader) siteHeader.classList.toggle('scrolled', scrollY > 10);
+    if (topBar) {
+      if (scrollY > lastScrollY && scrollY > 80) {
+        topBar.style.transform = 'translateY(-100%)';
+        topBar.style.transition = 'transform 0.3s ease';
+        siteHeader.style.top = '0';
+      } else {
+        topBar.style.transform = 'translateY(0)';
+        siteHeader.style.top = 'var(--topbar-h)';
+      }
+    }
+    lastScrollY = scrollY;
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+
+  /* VEHICLE CARD FALLBACK IMAGES */
+  const vehicleImgs = document.querySelectorAll('.vehicle-img-wrap img');
+  const fallbackImages = [
+    'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80',
+    'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80',
+    'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=80',
+    'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&q=80',
+  ];
+  vehicleImgs.forEach(function (img, i) { img.addEventListener('error', function () { this.src = fallbackImages[i % fallbackImages.length]; }); });
+
+  /* SMOOTH SCROLL */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  /* SCROLL-IN ANIMATIONS */
+  const animItems = document.querySelectorAll('.vehicle-card, .service-card, .promo-card, .qa-tile, .stat-item');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('anim-in'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.12 });
+    animItems.forEach(function (el, i) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity 0.5s ease ' + (i % 4) * 0.08 + 's, transform 0.5s ease ' + (i % 4) * 0.08 + 's';
+      observer.observe(el);
+    });
+    const style = document.createElement('style');
+    style.textContent = '.anim-in { opacity: 1 !important; transform: translateY(0) !important; }';
+    document.head.appendChild(style);
+  }
+
+  /* FOOTER YEAR */
+  const copyYear = document.querySelector('.footer-copy');
+  if (copyYear) { const year = new Date().getFullYear(); copyYear.innerHTML = copyYear.innerHTML.replace('2026', year); }
+
+  /* COUNTER ANIMATION */
+  function animateCounter(el, target) {
+    let start = 0;
+    const duration = 1800;
+    const step = function (timestamp) {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
+      el.textContent = Math.floor(eased * target).toLocaleString() + (el.dataset.suffix || '');
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const statNumbers = document.querySelectorAll('.stat-number');
+  if ('IntersectionObserver' in window) {
+    const statObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const text = el.textContent.trim();
+          const num = parseInt(text.replace(/[^0-9]/g, ''));
+          if (!isNaN(num) && num > 0 && !text.includes('★')) {
+            el.dataset.suffix = text.replace(/[0-9,]/g, '');
+            animateCounter(el, num);
+          }
+          statObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNumbers.forEach(function (el) { statObserver.observe(el); });
+  }
+
+  console.log('%c🚗 Fred Anderson Toyota of Cape Coral — Site Loaded', 'color:#eb0a1e;font-weight:bold;font-size:13px;');
+})();
+  </script>
+  <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="69d4f1303ebfc2a0b2a47a5b"></script>
+  <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="69d65ce3666b833d04b93408"></script>
+</body>
+</html>
